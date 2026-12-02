@@ -1,0 +1,75 @@
+{
+  "baseline": "25f71eb4e5e3ebdbb2a7d5bae1cbd1a286e68405",
+  "candidate": "d317f9a726f9930520c335da9fd67817dd81a861",
+  "device": "cuda",
+  "hardware": "Tesla T4",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.5",
+  "threads": 1,
+  "rows": [
+    {
+      "data": "blobs",
+      "n": 20000,
+      "d": 32,
+      "method": "ward",
+      "baseline_s": 0.663,
+      "candidate_s": 0.482,
+      "speedup": 1.38
+    },
+    {
+      "data": "blobs",
+      "n": 20000,
+      "d": 32,
+      "method": "average_cosine",
+      "baseline_s": 0.602,
+      "candidate_s": 0.468,
+      "speedup": 1.29
+    },
+    {
+      "data": "blobs",
+      "n": 20000,
+      "d": 32,
+      "method": "average_sqeuclidean",
+      "baseline_s": 0.702,
+      "candidate_s": 0.537,
+      "speedup": 1.31
+    },
+    {
+      "data": "blobs",
+      "n": 100000,
+      "d": 32,
+      "method": "ward",
+      "baseline_s": 3.282,
+      "candidate_s": 2.362,
+      "speedup": 1.39
+    },
+    {
+      "data": "blobs",
+      "n": 100000,
+      "d": 32,
+      "method": "average_cosine",
+      "baseline_s": 3.456,
+      "candidate_s": 2.529,
+      "speedup": 1.37
+    },
+    {
+      "data": "blobs",
+      "n": 100000,
+      "d": 384,
+      "method": "ward",
+      "baseline_s": 9.485,
+      "candidate_s": 8.035,
+      "speedup": 1.18
+    },
+    {
+      "data": "blobs",
+      "n": 100000,
+      "d": 384,
+      "method": "average_cosine",
+      "baseline_s": 10.88,
+      "candidate_s": 8.848,
+      "speedup": 1.23
+    }
+  ],
+  "repeats": 3
+}

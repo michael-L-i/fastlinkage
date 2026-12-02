@@ -13,7 +13,7 @@ grows with the number of points, not its square.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/michael-L-i/fastlinkage/main/assets/speed-dark.svg">
-  <img src="https://raw.githubusercontent.com/michael-L-i/fastlinkage/main/assets/speed-light.svg" alt="Time to build the exact tree. 20,000 text embeddings, average linkage with cosine distance: 0.8 s against 47 s for SciPy. 100,000 points with 32 features, Ward: 2.2 s against 2.3 minutes for fastcluster. 120,000 text embeddings, Ward: 8.7 s against 59 minutes for fastcluster." width="800">
+  <img src="https://raw.githubusercontent.com/michael-L-i/fastlinkage/main/assets/speed-light.svg" alt="Time to build the exact tree. 20,000 text embeddings, average linkage with cosine distance: 0.6 s against 47 s for SciPy. 100,000 points with 32 features, Ward: 1.5 s against 2.3 minutes for fastcluster. 120,000 text embeddings, Ward: 6.2 s against 59 minutes for fastcluster." width="800">
 </picture>
 
 > **Status: early release.** Tested on NVIDIA GPUs (CUDA), Apple GPUs (PyTorch
@@ -29,8 +29,8 @@ the matrix:
 | | SciPy / scikit-learn | fastlinkage |
 |---|---|---|
 | Memory | n x n distances | one mean vector per cluster |
-| 20,000 text embeddings (384 features), average cosine | 47 s | 0.8 s |
-| 120,000 text embeddings, average cosine | needs a 58 GB matrix | 6.9 s |
+| 20,000 text embeddings (384 features), average cosine | 47 s | 0.6 s |
+| 120,000 text embeddings, average cosine | needs a 58 GB matrix | 4.8 s |
 | Result | exact | exact, same tree |
 
 ## Install
@@ -113,16 +113,17 @@ A runnable version is in [`examples/quickstart.py`](examples/quickstart.py).
 
 ## Benchmarks
 
-Measured on an Apple laptop GPU (PyTorch MPS, 18 CPU cores for the baselines).
-Every timing builds the full tree.
+Every timing builds the full tree. The fastlinkage timings up to 120,000
+points below are medians of three runs on an Apple M5 Pro GPU. The CPU
+baselines and larger runs are from earlier Apple laptop measurements.
 
 | Data | Points | Linkage | fastlinkage | Baseline |
 |---|---|---|---|---|
-| Text embeddings, 384 features | 20,000 | Average, cosine | 0.8 s | SciPy 47 s |
-| Text embeddings, 384 features | 20,000 | Ward | 1.0 s | SciPy 16 s |
-| Text embeddings, 384 features | 120,000 | Average, cosine | 6.9 s | SciPy needs 58 GB |
-| Text embeddings, 384 features | 120,000 | Ward | 8.7 s | fastcluster 59 min |
-| Synthetic, 32 features | 100,000 | Ward | 2.2 s | fastcluster 135 s |
+| Text embeddings, 384 features | 20,000 | Average, cosine | 0.6 s | SciPy 47 s |
+| Text embeddings, 384 features | 20,000 | Ward | 0.7 s | SciPy 16 s |
+| Text embeddings, 384 features | 120,000 | Average, cosine | 4.8 s | SciPy needs 58 GB |
+| Text embeddings, 384 features | 120,000 | Ward | 6.2 s | fastcluster 59 min |
+| Synthetic, 32 features | 100,000 | Ward | 1.5 s | fastcluster 135 s |
 | Synthetic, 32 features | 200,000 | all three | 5.9 to 6.4 s | not run |
 | Synthetic, 32 features | 500,000 | Average, cosine | 33 s | not run |
 | Synthetic, 32 features | 500,000 | Ward | 36 s | not run |
@@ -133,6 +134,10 @@ Every timing builds the full tree.
   matrix. It is single-threaded.
 - The same code on the CPU is 2x to 4x slower than on this GPU, so most of
   the gap to SciPy comes from the method, not the hardware.
+- See the [same-machine comparison with v0.2.1](results/revision_mps.json)
+  for timings and the benchmark setup.
+
+Earlier Apple GPU scaling run:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/michael-L-i/fastlinkage/main/assets/scaling-dark.svg">
@@ -144,7 +149,11 @@ the practical limit.
 
 ### NVIDIA GPU
 
-A free Google Colab machine: Tesla T4 with 2 virtual CPUs. Synthetic data.
+In a [same-machine Tesla T4 comparison](results/revision_t4.json), Ward on
+100,000 points with 32 features took 2.36 s, down from 3.28 s on v0.2.1.
+The trees matched in all benchmark cases.
+
+Earlier Google Colab results on a Tesla T4 with 2 virtual CPUs. Synthetic data.
 
 | Points | Features | Ward | Average, cosine | Average, sq. Euclidean | Baseline on the same machine |
 |---|---|---|---|---|---|
@@ -160,7 +169,8 @@ The trees match SciPy at 20,000 points and fastcluster at 100,000 to 1e-12.
 
 [cuhc](https://github.com/shangar21/cuhc) is the closest existing package:
 exact Ward on the GPU by the same rounds, with a hand-written CUDA kernel in
-float32. Both on the same Tesla T4, best of three runs:
+float32. This comparison predates v0.2.2. Both on the same Tesla T4, best of
+three runs:
 
 | Task | Points | Features | fastlinkage | cuhc |
 |---|---|---|---|---|
@@ -283,7 +293,7 @@ checked whether the neighbour-list rule (item 4) is published.
 ```
 git clone https://github.com/michael-L-i/fastlinkage && cd fastlinkage
 pip install -e ".[test,bench]"
-pytest                                        # exactness tests, CPU only
+pytest                                        # exactness tests, CPU and available GPUs
 python experiments/correctness.py             # against SciPy
 python experiments/make_embeddings.py         # AG News embeddings (176 MB)
 python experiments/neighbour_lists.py         # 20k to 120k points

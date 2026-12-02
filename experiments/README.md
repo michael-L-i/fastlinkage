@@ -15,6 +15,7 @@ after `pip install -e ".[test,bench]"`.
 | `ward_embeddings_check.py` | fastcluster Ward on all 120,000 embeddings (about an hour) | embeddings |
 | `pruning_bound.py` | A search-pruning idea that was measured and dropped | embeddings |
 | `cuhc_comparison.py` | The package against cuhc on the same NVIDIA GPU: time, height error, where cuhc's matrix stops fitting | CUDA, `pip install cuhc` |
+| `compare_revisions.py` | Same-machine comparison of two checkouts, with merge and height checks | Optional embeddings |
 | `profile_run.py` | Where the time goes in one run: stage timers and the slowest functions | |
 | `make_charts.py` | Draws the charts in `assets/` from the result files | |
 
@@ -26,3 +27,15 @@ on large inputs.
 
 The timings were taken on an Apple laptop GPU. The largest run (500,000
 points) takes about a minute and a few GB of memory.
+
+To reproduce the comparison against v0.2.1 on a CUDA GPU:
+
+```sh
+git worktree add --detach ../fastlinkage-0.2.1 v0.2.1
+python experiments/compare_revisions.py ../fastlinkage-0.2.1 \
+    --device cuda --threads 1 --output results/revision_t4.json
+```
+
+Use `--device mps` for Apple GPU runs and optionally pass
+`--embeddings data/agnews_minilm.npy`. The script alternates run order,
+reports median wall-clock times after warm-up, and checks every merge and height.

@@ -1,14 +1,18 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 (2026-12-01)
 
-- Faster, same trees: 1.3 to 1.7 times on an Apple GPU and 1.5 times on the
-  CPU (20,000 points with 32 features 0.30 s to 0.18 s; 100,000 points
-  1.8 s to 1.3 s; 120,000 text embeddings, average cosine, 6.9 s to 4.7 s).
+- Faster tree construction. On an Apple M5 Pro, 120,000 text embeddings now
+  take 4.8 s instead of 6.4 s for average cosine, and 6.2 s instead of 8.6 s
+  for Ward. The merges and heights match v0.2.1 across the benchmark cases.
   - The first round computes each pair of points once instead of twice.
   - Small searches run on the CPU, which avoids the GPU's fixed cost per round.
   - `k` defaults to 8 (was 16).
   - Faster sorting of neighbour lists and numbering of the tree.
+- `experiments/compare_revisions.py` reproduces same-machine comparisons and
+  checks that the trees match.
+- Verified on a Tesla T4. A 100,000-point Ward run with 32 features dropped
+  from 3.28 s to 2.36 s on the same GPU.
 - `experiments/profile_run.py` shows where the time goes in one run.
 - Comparison with cuhc on the same GPU, in the README.
 

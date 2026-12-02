@@ -1,0 +1,112 @@
+{
+  "baseline": "25f71eb4e5e3ebdbb2a7d5bae1cbd1a286e68405",
+  "candidate": "d317f9a726f9930520c335da9fd67817dd81a861",
+  "device": "mps",
+  "hardware": "Apple M5 Pro",
+  "torch": "2.15.0",
+  "numpy": "2.5.5",
+  "threads": 18,
+  "rows": [
+    {
+      "data": "blobs",
+      "n": 20000,
+      "d": 32,
+      "method": "ward",
+      "baseline_s": 0.278,
+      "candidate_s": 0.184,
+      "speedup": 1.52
+    },
+    {
+      "data": "blobs",
+      "n": 20000,
+      "d": 32,
+      "method": "average_cosine",
+      "baseline_s": 0.257,
+      "candidate_s": 0.175,
+      "speedup": 1.47
+    },
+    {
+      "data": "blobs",
+      "n": 20000,
+      "d": 32,
+      "method": "average_sqeuclidean",
+      "baseline_s": 0.305,
+      "candidate_s": 0.197,
+      "speedup": 1.55
+    },
+    {
+      "data": "blobs",
+      "n": 100000,
+      "d": 32,
+      "method": "ward",
+      "baseline_s": 1.908,
+      "candidate_s": 1.513,
+      "speedup": 1.26
+    },
+    {
+      "data": "blobs",
+      "n": 100000,
+      "d": 32,
+      "method": "average_cosine",
+      "baseline_s": 1.814,
+      "candidate_s": 1.4,
+      "speedup": 1.3
+    },
+    {
+      "data": "blobs",
+      "n": 100000,
+      "d": 384,
+      "method": "ward",
+      "baseline_s": 5.996,
+      "candidate_s": 5.137,
+      "speedup": 1.17
+    },
+    {
+      "data": "blobs",
+      "n": 100000,
+      "d": 384,
+      "method": "average_cosine",
+      "baseline_s": 6.321,
+      "candidate_s": 5.113,
+      "speedup": 1.24
+    },
+    {
+      "data": "agnews384",
+      "n": 20000,
+      "d": 384,
+      "method": "average_cosine",
+      "baseline_s": 0.607,
+      "candidate_s": 0.577,
+      "speedup": 1.05
+    },
+    {
+      "data": "agnews384",
+      "n": 20000,
+      "d": 384,
+      "method": "ward",
+      "baseline_s": 0.759,
+      "candidate_s": 0.679,
+      "speedup": 1.12
+    },
+    {
+      "data": "agnews384",
+      "n": 120000,
+      "d": 384,
+      "method": "average_cosine",
+      "baseline_s": 6.44,
+      "candidate_s": 4.815,
+      "speedup": 1.34
+    },
+    {
+      "data": "agnews384",
+      "n": 120000,
+      "d": 384,
+      "method": "ward",
+      "baseline_s": 8.584,
+      "candidate_s": 6.24,
+      "speedup": 1.38
+    }
+  ],
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "repeats": 3
+}

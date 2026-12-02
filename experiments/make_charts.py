@@ -43,16 +43,16 @@ def legend(x, y, t, base_name):
 
 
 def speed_chart(t):
-    e6 = {(r["data"], r["n"], r["method"]): r for r in load("neighbour_lists.json")}
+    mps = {(r["data"], r["n"], r["method"]): r["candidate_s"] for r in load("revision_mps.json")["rows"]}
     e5 = {(r["n"], r["method"]): r for r in load("embeddings.json")["same_tree"]}
     e7 = load("large_runs.json")["ward_vs_fastcluster"]
     e8 = load("ward_embeddings_check.json")
     rows = [
         ("20,000 text embeddings", "average linkage, cosine · vs SciPy",
-         e6[("agnews384", 20000, "average_cosine")]["fastlinkage_s"], e5[(20000, "average_cosine")]["scipy_s"]),
-        ("100,000 points, 32 features", "Ward · vs fastcluster", e7["ours_s"], e7["fastcluster_s"]),
+         mps[("agnews384", 20000, "average_cosine")], e5[(20000, "average_cosine")]["scipy_s"]),
+        ("100,000 points, 32 features", "Ward · vs fastcluster", mps[("blobs", 100000, "ward")], e7["fastcluster_s"]),
         ("120,000 text embeddings", "Ward · vs fastcluster",
-         e6[("agnews384", 120000, "ward")]["fastlinkage_s"], e8["fastcluster_s"]),
+         mps[("agnews384", 120000, "ward")], e8["fastcluster_s"]),
     ]
     w, x0, x1, top, rh = 800, 250, 740, 86, 70
     h = top + rh * len(rows) + 38
